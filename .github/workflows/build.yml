@@ -56,19 +56,26 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           set +e
           "$SDKM" --install \
-            "platform-tools" "build-tools;36.0.0" "ndk;29.0.14206865"
-          "$SDKM" --install "platforms;android-37"
+            "platform-tools" "build-tools;36.0.0" "ndk;29.0.14206865" \
+            "cmake;4.0.3" "platforms;android-37.2" "platforms;android-37.0"
+          # в репозитории Google платформа 37 лежит как 37.0/37.1/37.2, а AGP
+          # ищет каталог platforms/android-37 — подставляем ссылку на свежую
           if [ ! -d "$SDK/platforms/android-37" ]; then
-            echo "android-37 нет в стабильном канале, ставлю из предпросмотра"
-            "$SDKM" --channel=3 --install "platforms;android-37"
+            LATEST=$(ls -d "$SDK"/platforms/android-37.* 2>/dev/null | sort -V | tail -1)
+            if [ -n "$LATEST" ]; then
+              ln -s "$LATEST" "$SDK/platforms/android-37"
+              echo "platforms/android-37 -> $(basename "$LATEST")"
+            fi
           fi
           if [ ! -d "$SDK/platforms/android-37" ]; then
-            echo "ОШИБКА: platforms;android-37 недоступен"
-            "$SDKM" --list | grep -i "platforms;android" | tail -5
+            echo "ОШИБКА: платформа android-37 недоступна"
+            "$SDKM" --list | grep -i "platforms;android-3" | sort -u | tail -10
             exit 1
           fi
-          # cmake нужен 4.0.0+ — если такого пакета нет, AGP докачает сам
-          "$SDKM" --install "cmake;4.0.0" || true
+          if [ ! -x "$SDK/ndk/29.0.14206865/ndk-build" ]; then
+            echo "ОШИБКА: NDK 29.0.14206865 не установился"
+            exit 1
+          fi
           set -e
 
       - name: Signing key and API keys
