@@ -15,6 +15,12 @@
 package com.exteragram.messenger.preferences
 
 import android.content.ActivityNotFoundException
+import android.os.Build
+import android.text.InputType
+import android.util.TypedValue
+import android.widget.LinearLayout
+import org.telegram.ui.Components.EditTextBoldCursor
+import org.telegram.ui.Components.LayoutHelper
 import android.content.ComponentName
 import android.content.Context
 import android.content.DialogInterface
@@ -95,6 +101,7 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         CRASHLYTICS,
         ANALYTICS,
         LOCAL_PREMIUM,
+        DEVICE_MODEL,
         EXPORT_SETTINGS,
         EXPORT_DATA,
         RESET_SETTINGS,
@@ -168,6 +175,8 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         items.add(uCheck(OtherItem.ANALYTICS, "Analytics", useGoogleAnalytics, icon = R.drawable.msg_data, linkAlias = "analytics"))
         items.add(uCheck(OtherItem.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, icon = R.drawable.settings_premium, linkAlias = "localPremium"))
         items.add(UItem.asShadow(getString(R.string.LocalPremiumInfo)))
+        items.add(uButton(OtherItem.DEVICE_MODEL, getString(R.string.DeviceName), value = deviceNameValue, icon = R.drawable.menu_devices, linkAlias = "deviceName"))
+        items.add(UItem.asShadow(getString(R.string.DeviceNameInfo)))
         items.add(UItem.asShadow(getString(R.string.AnalyticsInfo)))
 
         items.add(uButton(OtherItem.EXPORT_DATA, getString(R.string.ExportData), R.drawable.msg_archive, linkAlias = "exportData"))
@@ -205,12 +214,71 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
             OtherItem.LOCAL_PREMIUM -> {
                 toggleBooleanSettingAndRefresh(item) { localPremium = it }
             }
+            OtherItem.DEVICE_MODEL -> showDeviceNameDialog()
             OtherItem.RESET_SETTINGS -> handleResetSettingsClick()
             OtherItem.DELETE_ACCOUNT -> handleDeleteAccountClick()
             OtherItem.EXPORT_SETTINGS -> PreferencesUtils.getInstance().exportSettings(this)
             OtherItem.EXPORT_DATA -> ExportActivity.open(this)
             else -> {}
         }
+    }
+
+    private val deviceNameValue: String
+        get() = customDeviceModel.ifEmpty { Build.MANUFACTURER + " " + Build.MODEL }
+
+    private fun showDeviceNameDialog() {
+        val ctx = context ?: return
+        val editText = EditTextBoldCursor(ctx).apply {
+            lineYFix = true
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f)
+            setText(customDeviceModel)
+            setTextColor(Theme.getColor(Theme.key_dialogTextBlack, resourceProvider))
+            setHintColor(Theme.getColor(Theme.key_groupcreate_hintText, resourceProvider))
+            setHintText(getString(R.string.DeviceNameHint))
+            isFocusable = true
+            isSingleLine = true
+            inputType = InputType.TYPE_CLASS_TEXT
+            background = null
+            setLineColors(
+                Theme.getColor(Theme.key_windowBackgroundWhiteInputField, resourceProvider),
+                Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourceProvider),
+                Theme.getColor(Theme.key_text_RedRegular, resourceProvider)
+            )
+            setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourceProvider))
+            setPadding(0, AndroidUtilities.dp(6f), 0, AndroidUtilities.dp(6f))
+        }
+
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(editText, LayoutHelper.createLinear(
+                LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT,
+                24f, 0f, 24f, 10f
+            ))
+        }
+
+        val builder = AlertDialog.Builder(ctx, resourceProvider).apply {
+            setTitle(getString(R.string.DeviceName))
+            makeCustomMaxHeight()
+            setView(container)
+            setWidth(AndroidUtilities.dp(292f))
+            setPositiveButton(getString(R.string.Done)) { dialogInterface, _ ->
+                customDeviceModel = editText.text?.toString()?.trim() ?: ""
+                listView.adapter.update(true)
+                dialogInterface.dismiss()
+            }
+            setNegativeButton(getString(R.string.Cancel)) { dialogInterface, _ -> dialogInterface.dismiss() }
+        }
+
+        val dialog = builder.create().apply {
+            setOnDismissListener { AndroidUtilities.hideKeyboard(editText) }
+            setOnShowListener {
+                editText.requestFocus()
+                editText.setSelection(editText.length())
+                AndroidUtilities.showKeyboard(editText)
+            }
+            setDismissDialogByButtons(false)
+        }
+        showDialog(dialog)
     }
 
     private fun addDonateSection(

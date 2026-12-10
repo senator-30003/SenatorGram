@@ -1,4 +1,4 @@
-# Senator Gram
+# senatorGram
 
 Telegram-клиент для Android на базе [exteraGram](https://github.com/exteraSquad/exteraGram)
 (**Telegram 13.2.2**, ноябрь 2026) с собственным именем, пакетом и API-ключом.

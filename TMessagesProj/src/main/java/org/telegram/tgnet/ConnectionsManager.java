@@ -260,6 +260,11 @@ public class ConnectionsManager extends BaseController {
         if (deviceModel.trim().length() == 0) {
             deviceModel = "Android unknown";
         }
+        // senatorGram: подменяем название устройства, если задано в настройках
+        String customDeviceModel = com.exteragram.messenger.ExteraConfig.getCustomDeviceModel();
+        if (!TextUtils.isEmpty(customDeviceModel)) {
+            deviceModel = customDeviceModel;
+        }
         if (appVersion.trim().length() == 0) {
             appVersion = "App version unknown";
         }

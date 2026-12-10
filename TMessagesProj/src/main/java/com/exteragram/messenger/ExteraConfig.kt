@@ -230,7 +230,7 @@ fun setProxyDisabledOn(condition: ProxyDisableCondition, disable: Boolean) {
     doNotUseProxy = if (disable) doNotUseProxy or condition.flag else doNotUseProxy and condition.flag.inv()
 }
 
-var customSavePath by StringPref("exteraGram")
+var customSavePath by StringPref("senatorGram")
 
 var doNotMarkAsNew = ArrayList<String>()
 var newFeaturesShowedAt = HashMap<String, Long>()
@@ -404,6 +404,8 @@ var useGoogleCrashlytics by BooleanPref(BuildVars.isBetaApp())
 var useGoogleAnalytics by BooleanPref(false)
 // Senator Gram: премиум только на клиенте, сервер о нём не знает
 var localPremium by BooleanPref(true)
+// senatorGram: своё название устройства в списке сессий Telegram
+var customDeviceModel by StringPref("")
 var enableAdBlock by BooleanPref(true)
 
 // Data export
