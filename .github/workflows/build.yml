@@ -54,11 +54,22 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           yes | "$SDKM" --licenses > /dev/null || true
+          set +e
           "$SDKM" --install \
-            "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
-            "ndk;29.0.14206865"
+            "platform-tools" "build-tools;36.0.0" "ndk;29.0.14206865"
+          "$SDKM" --install "platforms;android-37"
+          if [ ! -d "$SDK/platforms/android-37" ]; then
+            echo "android-37 нет в стабильном канале, ставлю из предпросмотра"
+            "$SDKM" --channel=3 --install "platforms;android-37"
+          fi
+          if [ ! -d "$SDK/platforms/android-37" ]; then
+            echo "ОШИБКА: platforms;android-37 недоступен"
+            "$SDKM" --list | grep -i "platforms;android" | tail -5
+            exit 1
+          fi
           # cmake нужен 4.0.0+ — если такого пакета нет, AGP докачает сам
           "$SDKM" --install "cmake;4.0.0" || true
+          set -e
 
       - name: Signing key and API keys
         env:
