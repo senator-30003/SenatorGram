@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:153744097257:android:284b989832b6cd10589578",
         "android_client_info": {
-          "package_name": "com.exteragram.messenger"
+          "package_name": "org.senator.gram"
         }
       },
       "oauth_client": [
