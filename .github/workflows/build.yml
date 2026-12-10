@@ -2,6 +2,10 @@ name: build-apk
 
 on:
   push:
+    # правки в самом workflow и в документации не должны пересобирать APK
+    paths-ignore:
+      - '.github/**'
+      - '**.md'
   workflow_dispatch:
 
 jobs:
@@ -155,22 +159,32 @@ jobs:
 
       - name: Notify Telegram
         if: always()
+        continue-on-error: true
         env:
           BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TG_BOT_CHAT }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
+          STATUS: ${{ job.status }}
         run: |
           if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
             echo "нет секретов TG_BOT_TOKEN/TG_BOT_CHAT — уведомление пропущено"
             exit 0
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          SHA7=$(echo "${{ github.sha }}" | cut -c1-7)
+          SHA7=$(printf '%s' "${{ github.sha }}" | cut -c1-7)
           FIRST_LINE=$(printf '%s' "$COMMIT_MSG" | head -1)
-          if [ "${{ job.status }}" = "success" ]; then
-            TEXT="✅ <b>senatorGram собран</b>%0A<code>${SHA7}</code> ${FIRST_LINE}%0A%0AAPK: ${RUN_URL}"
+          if [ "$STATUS" = "success" ]; then
+            ICON="✅"; TITLE="senatorGram собран"; TAIL="APK: $RUN_URL"
           else
-            TEXT="❌ <b>Сборка senatorGram упала</b>%0A<code>${SHA7}</code> ${FIRST_LINE}%0A%0AЛог: ${RUN_URL}"
+            ICON="❌"; TITLE="Сборка senatorGram упала"; TAIL="Лог: $RUN_URL"
           fi
-          curl -s -o /dev/null -w "telegram: %{http_code}\n" \
-            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&parse_mode=HTML&disable_web_page_preview=true&text=${TEXT}"
+          TEXT="${ICON} <b>${TITLE}</b>
+          ${SHA7} — ${FIRST_LINE}
+
+          ${TAIL}"
+          curl -s --max-time 30 -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "parse_mode=HTML" \
+            --data-urlencode "disable_web_page_preview=true" \
+            --data-urlencode "text=${TEXT}" | head -c 300
+          echo

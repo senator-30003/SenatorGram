@@ -1,0 +1,22 @@
+name: notify-test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверка уведомления
+        env:
+          BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TG_BOT_CHAT }}
+        run: |
+          TEXT="🧪 <b>Проверка уведомления</b>
+          Если это сообщение пришло — сборки будут сообщать о результате сами."
+          curl -s --max-time 30 -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "parse_mode=HTML" \
+            --data-urlencode "disable_web_page_preview=true" \
+            --data-urlencode "text=${TEXT}" | head -c 400
+          echo
