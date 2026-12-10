@@ -1460,4 +1460,6 @@
     <string name="MessageExportStickerToSavedMessages">Sticker sent to **Saved Messages**.</string>
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
+    <string name="LocalPremium">Локальный Premium</string>
+    <string name="LocalPremiumInfo">Значок, стикеры и другие премиум-функции показываются только в этом приложении: сервер по-прежнему считает аккаунт обычным, поэтому часть функций (например, большие загрузки) может не работать.</string>
 </resources>

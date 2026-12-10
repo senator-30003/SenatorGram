@@ -94,6 +94,7 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
     enum class OtherItem {
         CRASHLYTICS,
         ANALYTICS,
+        LOCAL_PREMIUM,
         EXPORT_SETTINGS,
         EXPORT_DATA,
         RESET_SETTINGS,
@@ -165,6 +166,8 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         items.add(UItem.asHeader("Google"))
         items.add(uCheck(OtherItem.CRASHLYTICS, "Crashlytics", useGoogleCrashlytics, icon = R.drawable.msg_report, linkAlias = "crashlytics"))
         items.add(uCheck(OtherItem.ANALYTICS, "Analytics", useGoogleAnalytics, icon = R.drawable.msg_data, linkAlias = "analytics"))
+        items.add(uCheck(OtherItem.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, icon = R.drawable.settings_premium, linkAlias = "localPremium"))
+        items.add(UItem.asShadow(getString(R.string.LocalPremiumInfo)))
         items.add(UItem.asShadow(getString(R.string.AnalyticsInfo)))
 
         items.add(uButton(OtherItem.EXPORT_DATA, getString(R.string.ExportData), R.drawable.msg_archive, linkAlias = "exportData"))
@@ -198,6 +201,9 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
             OtherItem.ANALYTICS -> {
                 toggleBooleanSettingAndRefresh(item) { useGoogleAnalytics = it }
                 handleAnalyticsClick()
+            }
+            OtherItem.LOCAL_PREMIUM -> {
+                toggleBooleanSettingAndRefresh(item) { localPremium = it }
             }
             OtherItem.RESET_SETTINGS -> handleResetSettingsClick()
             OtherItem.DELETE_ACCOUNT -> handleDeleteAccountClick()

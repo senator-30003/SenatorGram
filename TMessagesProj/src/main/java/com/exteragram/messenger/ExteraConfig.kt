@@ -402,6 +402,8 @@ var messageExportTime by BooleanPref(true)
 // Other
 var useGoogleCrashlytics by BooleanPref(BuildVars.isBetaApp())
 var useGoogleAnalytics by BooleanPref(false)
+// Senator Gram: премиум только на клиенте, сервер о нём не знает
+var localPremium by BooleanPref(true)
 var enableAdBlock by BooleanPref(true)
 
 // Data export

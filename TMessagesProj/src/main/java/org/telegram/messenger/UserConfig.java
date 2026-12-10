@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import com.exteragram.messenger.ExteraConfig;
+
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.content.Context;
@@ -601,6 +603,9 @@ public class UserConfig extends BaseController {
     }
 
     public boolean isPremium() {
+        if (ExteraConfig.getLocalPremium()) {
+            return true;
+        }
         TLRPC.User user = currentUser;
         if (user == null) {
             return false;
