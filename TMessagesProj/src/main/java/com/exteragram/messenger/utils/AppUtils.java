@@ -307,9 +307,8 @@ public class AppUtils {
             FileLog.e(e);
         }
 
-        if (AppUtils.isAppModified()) {
-            builder.append("\nbased on @exteraGram");
-        }
+        // Senator Gram: уведомление об авторстве обязательно по ADDITIONAL_TERMS exteraGram
+        builder.append("\nна базе exteraGram — github.com/exteraSquad/exteraGram");
 
         return builder.toString();
     }

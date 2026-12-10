@@ -1,0 +1,124 @@
+name: build-apk
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ndk-${{ hashFiles('TMessagesProj/jni/**') }}
+          max-size: 3G
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/chromium
+          sudo apt-get clean
+          df -h /
+
+      - name: Install SDK components
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then
+            echo "sdkmanager не найден в $SDK"; exit 1
+          fi
+          echo "SDK=$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install \
+            "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
+            "ndk;29.0.14206865"
+          # cmake нужен 4.0.0+ — если такого пакета нет, AGP докачает сам
+          "$SDKM" --install "cmake;4.0.0" || true
+
+      - name: Signing key and API keys
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: |
+          mkdir -p TMessagesProj/config
+          rm -f TMessagesProj/config/exteraGram.jks
+          keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks \
+            -storepass senatorgram -keypass senatorgram \
+            -alias senatorgram -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Senator Gram, O=Senator Gram, C=RU"
+          API_ID="${TG_API_ID:-6}"
+          API_HASH="${TG_API_HASH:-eb06d4abfb49dc3eeb1aeb98ae0f581e}"
+          if [ -n "$TG_API_ID" ] && [ -n "$TG_API_HASH" ]; then
+            echo "ключ API: собственный, id=$API_ID"
+          else
+            echo "ВНИМАНИЕ: секретов TG_API_ID/TG_API_HASH нет — сборка на публичном ключе"
+          fi
+          cat > API_KEYS <<EOF_API
+          APP_ID = $API_ID
+          APP_HASH = "$API_HASH"
+          MAPS_V2_API = 0000000000000000000000000000000000000000
+          SIGNING_KEY_PASSWORD = senatorgram
+          SIGNING_KEY_ALIAS = senatorgram
+          SIGNING_KEY_STORE_PASSWORD = senatorgram
+          EOF_API
+
+      - name: Build APK
+        env:
+          ANDROID_NDK_CCACHE: ccache
+          CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
+          CCACHE_NOHASHDIR: "true"
+          CCACHE_MAXSIZE: "3G"
+          CCACHE_HARDLINK: "true"
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj:assembleLiteAfatRelease --no-daemon --stacktrace \
+            -Dorg.gradle.jvmargs=-Xmx5g
+
+      - name: Align and sign
+        run: |
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          APK=$(find TMessagesProj/build/outputs/apk -name "*.apk" | head -1)
+          echo "входной APK: $APK"
+          "$BT/zipalign" -p -f 4 "$APK" /tmp/aligned.apk
+          "$BT/apksigner" sign \
+            --ks TMessagesProj/config/exteraGram.jks \
+            --ks-key-alias senatorgram \
+            --ks-pass pass:senatorgram --key-pass pass:senatorgram \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out /tmp/signed.apk /tmp/aligned.apk
+          "$BT/apksigner" verify --verbose /tmp/signed.apk
+          mkdir -p out
+          cp /tmp/signed.apk "out/SenatorGram-$(date +%Y%m%d)-universal.apk"
+          ls -l out/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: senatorgram-apk
+          path: out/*.apk
+          if-no-files-found: error
