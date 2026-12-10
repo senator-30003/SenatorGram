@@ -82,13 +82,25 @@ jobs:
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
           mkdir -p TMessagesProj/config
           rm -f TMessagesProj/config/exteraGram.jks
-          keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks \
-            -storepass senatorgram -keypass senatorgram \
-            -alias senatorgram -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Senator Gram, O=Senator Gram, C=RU"
+          if [ -n "$KEYSTORE_B64" ]; then
+            # постоянный ключ из секрета: все сборки подписываются одинаково,
+            # поэтому обновления ставятся поверх старых версий
+            echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/exteraGram.jks
+            echo "ключ подписи: постоянный (из секрета SIGNING_KEYSTORE_B64)"
+          else
+            echo "ВНИМАНИЕ: секрета SIGNING_KEYSTORE_B64 нет — создаю одноразовый ключ,"
+            echo "обновления поверх предыдущих сборок ставиться не будут"
+            keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks \
+              -storepass senatorgram -keypass senatorgram \
+              -alias senatorgram -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Senator Gram, O=Senator Gram, C=RU"
+          fi
+          keytool -list -keystore TMessagesProj/config/exteraGram.jks -storepass senatorgram \
+            | grep -i "SHA-256\|fingerprint" || true
           API_ID="${TG_API_ID:-6}"
           API_HASH="${TG_API_HASH:-eb06d4abfb49dc3eeb1aeb98ae0f581e}"
           if [ -n "$TG_API_ID" ] && [ -n "$TG_API_HASH" ]; then
