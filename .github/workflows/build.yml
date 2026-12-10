@@ -152,3 +152,25 @@ jobs:
           name: senatorgram-apk
           path: out/*.apk
           if-no-files-found: error
+
+      - name: Notify Telegram
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TG_BOT_CHAT }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "нет секретов TG_BOT_TOKEN/TG_BOT_CHAT — уведомление пропущено"
+            exit 0
+          fi
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          SHA7=$(echo "${{ github.sha }}" | cut -c1-7)
+          FIRST_LINE=$(printf '%s' "$COMMIT_MSG" | head -1)
+          if [ "${{ job.status }}" = "success" ]; then
+            TEXT="✅ <b>senatorGram собран</b>%0A<code>${SHA7}</code> ${FIRST_LINE}%0A%0AAPK: ${RUN_URL}"
+          else
+            TEXT="❌ <b>Сборка senatorGram упала</b>%0A<code>${SHA7}</code> ${FIRST_LINE}%0A%0AЛог: ${RUN_URL}"
+          fi
+          curl -s -o /dev/null -w "telegram: %{http_code}\n" \
+            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&parse_mode=HTML&disable_web_page_preview=true&text=${TEXT}"
