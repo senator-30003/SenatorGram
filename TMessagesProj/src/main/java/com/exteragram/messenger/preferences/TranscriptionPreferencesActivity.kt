@@ -14,6 +14,7 @@ import com.exteragram.messenger.*
 import com.exteragram.messenger.speech.VoiceRecognitionController
 import com.exteragram.messenger.speech.ui.RecognitionModelDialogs
 import org.telegram.messenger.LocaleController
+import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
@@ -56,7 +57,7 @@ class TranscriptionPreferencesActivity : BasePreferencesActivity() {
     }
 
     private fun systemLanguage(): String {
-        val code = LocaleController.getCurrentLocale().language
+        val code = LocaleController.getInstance().getCurrentLocale().language
         return if (code.isNullOrEmpty()) "en" else code
     }
 
