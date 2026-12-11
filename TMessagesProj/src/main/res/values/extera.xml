@@ -1461,7 +1461,7 @@
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
     <string name="LocalPremium">Локальный Premium</string>
-    <string name="LocalPremiumInfo">Значок, стикеры и другие премиум-функции показываются только в этом приложении: сервер по-прежнему считает аккаунт обычным, поэтому часть функций (например, большие загрузки) может не работать.</string>
+    <string name="LocalPremiumInfo">Значок, стикеры и другие премиум-функции показываются только в этом приложении: сервер по-прежнему считает аккаунт обычным, поэтому часть функций (например, большие загрузки) может не работать. Включает анимированные премиум-эмодзи — на слабом устройстве из-за них интерфейс может подтормаживать.</string>
     <string name="DeviceName">Название устройства</string>
     <string name="DeviceNameHint">Например: senatorGram</string>
     <string name="DeviceNameInfo">Так этот клиент называется в списке «Устройства» в Telegram. Пусто — показывается настоящая модель телефона. Изменение применится после перезапуска приложения.</string>

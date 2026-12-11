@@ -403,7 +403,9 @@ var messageExportTime by BooleanPref(true)
 var useGoogleCrashlytics by BooleanPref(BuildVars.isBetaApp())
 var useGoogleAnalytics by BooleanPref(false)
 // Senator Gram: премиум только на клиенте, сервер о нём не знает
-var localPremium by BooleanPref(true)
+// по умолчанию выключен: премиум-эмодзи анимированные и заметно
+// нагружают отрисовку, на слабых устройствах появляются подтормаживания
+var localPremium by BooleanPref(false)
 // senatorGram: своё название устройства в списке сессий Telegram
 var customDeviceModel by StringPref("")
 var enableAdBlock by BooleanPref(true)
