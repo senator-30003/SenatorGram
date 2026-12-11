@@ -941,7 +941,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean didPressTranscribeButtonEnough() {
-        return true;
+        // senatorGram: как в официальном Telegram. exteraGram возвращал здесь
+        // true, из-за чего кнопка расшифровки голосовых не показывалась совсем.
+        return transcribeButtonPressed >= 2;
     }
 
     public void pressTranscribeButton() {
