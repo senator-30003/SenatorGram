@@ -101,6 +101,7 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         CRASHLYTICS,
         ANALYTICS,
         LOCAL_PREMIUM,
+        AUTO_TRANSCRIBE,
         DEVICE_MODEL,
         EXPORT_SETTINGS,
         EXPORT_DATA,
@@ -175,6 +176,8 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         items.add(uCheck(OtherItem.ANALYTICS, "Analytics", useGoogleAnalytics, icon = R.drawable.msg_data, linkAlias = "analytics"))
         items.add(uCheck(OtherItem.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, icon = R.drawable.settings_premium, linkAlias = "localPremium"))
         items.add(UItem.asShadow(getString(R.string.LocalPremiumInfo)))
+        items.add(uCheck(OtherItem.AUTO_TRANSCRIBE, getString(R.string.AutoTranscribeVoice), autoTranscribeVoice, icon = R.drawable.msg_filled_reply_voice, linkAlias = "autoTranscribeVoice"))
+        items.add(UItem.asShadow(getString(R.string.AutoTranscribeVoiceInfo)))
         items.add(uButton(OtherItem.DEVICE_MODEL, getString(R.string.DeviceName), value = deviceNameValue, icon = R.drawable.menu_devices, linkAlias = "deviceName"))
         items.add(UItem.asShadow(getString(R.string.DeviceNameInfo)))
         items.add(UItem.asShadow(getString(R.string.AnalyticsInfo)))
@@ -213,6 +216,9 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
             }
             OtherItem.LOCAL_PREMIUM -> {
                 toggleBooleanSettingAndRefresh(item) { localPremium = it }
+            }
+            OtherItem.AUTO_TRANSCRIBE -> {
+                toggleBooleanSettingAndRefresh(item) { autoTranscribeVoice = it }
             }
             OtherItem.DEVICE_MODEL -> showDeviceNameDialog()
             OtherItem.RESET_SETTINGS -> handleResetSettingsClick()

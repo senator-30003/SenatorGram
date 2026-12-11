@@ -22960,10 +22960,39 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
+    private void maybeAutoTranscribeVoice(ArrayList<MessageObject> messages) {
+        if (!ExteraConfig.getAutoTranscribeVoice()) {
+            return;
+        }
+        if (!VoiceRecognitionController.isCustomRecognitionEnabled()) {
+            return;
+        }
+        if (messages == null || messages.isEmpty()) {
+            return;
+        }
+        final long now = System.currentTimeMillis() / 1000;
+        for (int a = 0, N = messages.size(); a < N; a++) {
+            MessageObject messageObject = messages.get(a);
+            if (messageObject == null || messageObject.messageOwner == null) {
+                continue;
+            }
+            if (!messageObject.isVoice() || !messageObject.isSent() || !messageObject.messageOwner.out) {
+                continue;
+            }
+            if (messageObject.messageOwner.date < now - 600) {
+                continue;
+            }
+            org.telegram.ui.Components.TranscribeButton.autoTranscribe(messageObject);
+        }
+    }
+
     private void didReceivedNotification_messagesDidLoad(int id, int account, final Object... args) {
         int guid = (Integer) args[10];
         if (guid != classGuid) {
             return;
+        }
+        if (args.length > 2 && args[2] instanceof ArrayList) {
+            maybeAutoTranscribeVoice((ArrayList<MessageObject>) args[2]);
         }
         int queryLoadIndex = (Integer) args[11];
         boolean doNotRemoveLoadIndex;
@@ -24472,6 +24501,7 @@ public class ChatActivity extends BaseFragment implements
                     invalidatePaidMessagesPriceOnIncoming(arr);
                 }
                 processNewMessages(arr);
+                maybeAutoTranscribeVoice(arr);
             } else if (ChatObject.isChannel(currentChat) && !currentChat.megagroup && chatInfo != null && did == -chatInfo.linked_chat_id) {
                 for (int a = 0, N = arr.size(); a < N; a++) {
                     MessageObject messageObject = arr.get(a);

@@ -1461,6 +1461,8 @@
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
     <string name="LocalPremium">Локальный Premium</string>
+    <string name="AutoTranscribeVoice">Расшифровка своих голосовых</string>
+    <string name="AutoTranscribeVoiceInfo">Как только голосовое отправлено, текст появляется сам — без нажатия кнопки. Работает на устройстве (Vosk), поэтому нужен выбранный язык распознавания и скачанная модель: Настройки exteraGram → Язык распознавания. Если язык не выбран, ничего не происходит.</string>
     <string name="LocalPremiumInfo">Значок, стикеры и другие премиум-функции показываются только в этом приложении: сервер по-прежнему считает аккаунт обычным, поэтому часть функций (например, большие загрузки) может не работать. Включает анимированные премиум-эмодзи — на слабом устройстве из-за них интерфейс может подтормаживать.</string>
     <string name="DeviceName">Название устройства</string>
     <string name="DeviceNameHint">Например: senatorGram</string>

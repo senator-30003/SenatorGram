@@ -662,6 +662,19 @@ public class TranscribeButton {
         );
     }
 
+    public static void autoTranscribe(MessageObject messageObject) {
+        if (messageObject == null || messageObject.messageOwner == null || !messageObject.isSent()) {
+            return;
+        }
+        if (!TextUtils.isEmpty(messageObject.messageOwner.voiceTranscription)) {
+            return;
+        }
+        if (isTranscribing(messageObject)) {
+            return;
+        }
+        transcribePressed(messageObject, true, null);
+    }
+
     private static void transcribePressed(MessageObject messageObject, boolean open, ChatMessageCell.ChatMessageCellDelegate delegate) {
         if (messageObject == null || messageObject.messageOwner == null || !messageObject.isSent()) {
             return;

@@ -406,6 +406,8 @@ var useGoogleAnalytics by BooleanPref(false)
 // по умолчанию выключен: премиум-эмодзи анимированные и заметно
 // нагружают отрисовку, на слабых устройствах появляются подтормаживания
 var localPremium by BooleanPref(false)
+// сразу расшифровывать свои голосовые после отправки (локально, через Vosk)
+var autoTranscribeVoice by BooleanPref(true)
 // senatorGram: своё название устройства в списке сессий Telegram
 var customDeviceModel by StringPref("")
 var enableAdBlock by BooleanPref(true)
