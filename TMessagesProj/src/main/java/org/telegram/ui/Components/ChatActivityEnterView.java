@@ -122,6 +122,7 @@ import com.exteragram.messenger.components.QuickTilesMenu;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.inline.InlineMathController;
 import com.exteragram.messenger.IconPackType;
+import com.exteragram.messenger.speech.LiveVoiceTranscriber;
 import com.exteragram.messenger.VideoMessagesCamera;
 import com.exteragram.messenger.icons.IconManager;
 import com.exteragram.messenger.ai.AiConfig;
@@ -667,6 +668,8 @@ public class ChatActivityEnterView extends FrameLayout implements
     private boolean roundVideoUiFrameClockActive;
     @Nullable
     private SlideTextView slideText;
+    private TextView liveTranscriptionView;
+    private final LiveVoiceTranscriber.Listener liveTranscriptionListener = this::setLiveTranscription;
     @Nullable
     private RecordDot recordDot;
     private SizeNotifierFrameLayout sizeNotifierLayout;
@@ -7621,10 +7624,64 @@ public class ChatActivityEnterView extends FrameLayout implements
         return messageWebPageSearch;
     }
 
+    private void setLiveTranscription(String text) {
+        if (liveTranscriptionView == null) {
+            return;
+        }
+        boolean hasText = !TextUtils.isEmpty(text);
+        if (hasText) {
+            liveTranscriptionView.setText(text);
+            if (liveTranscriptionView.getVisibility() != View.VISIBLE) {
+                liveTranscriptionView.setVisibility(View.VISIBLE);
+            }
+        } else if (liveTranscriptionView.getVisibility() != View.GONE) {
+            liveTranscriptionView.setVisibility(View.GONE);
+        }
+        if (slideText != null) {
+            slideText.setAlpha(hasText ? 0f : 1f);
+        }
+    }
+
+    private boolean trySendLiveTextInsteadOfVoice(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars) {
+        if (!ExteraConfig.getLiveTranscribeVoice() || audioToSend == null) {
+            return false;
+        }
+        try {
+            String text = LiveVoiceTranscriber.getInstance().takeFinalText(300);
+            LiveVoiceTranscriber.getInstance().reset();
+            if (TextUtils.isEmpty(text)) {
+                return false;
+            }
+            MediaController.getInstance().cleanRecording(false);
+            MediaDataController.getInstance(currentAccount).pushDraftVoiceMessage(dialog_id, parentFragment != null && parentFragment.isTopic ? parentFragment.getTopicId() : 0, null);
+            SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(text, dialog_id, replyingMessageObject, getThreadMessage(), null, false, null, null, null, notify, scheduleDate, scheduleRepeatPeriod, null, false);
+            params.sendMessageChatArguments = parentFragment != null ? parentFragment.getMessageChatSendParams() : null;
+            params.effect_id = effectId;
+            params.payStars = payStars;
+            params.monoForumPeer = getSendMonoForumPeerId();
+            params.suggestionParams = getSendMessageSuggestionParams();
+            SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
+            if (audioToSendPath != null) {
+                try {
+                    new File(audioToSendPath).delete();
+                } catch (Throwable ignore) {
+                }
+            }
+            if (delegate != null) {
+                delegate.onMessageSend(null, notify, scheduleDate, scheduleRepeatPeriod, payStars);
+            }
+            return true;
+        } catch (Throwable error) {
+            FileLog.e("senatorGram: не удалось отправить текст вместо голосового", error);
+            return false;
+        }
+    }
+
     private void hideRecordedAudioPanel(boolean wasSent) {
         if (recordPannelAnimation != null && recordPannelAnimation.isRunning()) {
             return;
         }
+        LiveVoiceTranscriber.getInstance().reset();
 
         audioToSendPath = null;
         audioToSend = null;
@@ -7981,6 +8038,17 @@ public class ChatActivityEnterView extends FrameLayout implements
                 millisecondsRecorded = 0;
                 return;
             } else if (audioToSend != null) {
+                if (trySendLiveTextInsteadOfVoice(notify, scheduleDate, scheduleRepeatPeriod, payStars)) {
+                    hideRecordedAudioPanel(true);
+                    checkSendButton(true);
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (recordCircle != null) {
+                            recordCircle.setSendButtonInvisible();
+                        }
+                    }, 100);
+                    millisecondsRecorded = 0;
+                    return;
+                }
                 MessageObject playing = MediaController.getInstance().getPlayingMessageObject();
                 if (playing != null && playing == audioToSendMessageObject) {
                     MediaController.getInstance().cleanupPlayer(true, true);
@@ -10430,6 +10498,17 @@ public class ChatActivityEnterView extends FrameLayout implements
         messageEditTextContainer.addView(recordPanel, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DEFAULT_HEIGHT));
         recordPanel.setOnTouchListener((v, event) -> true);
         recordPanel.addView(slideText = new SlideTextView(getContext()), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.NO_GRAVITY, 45, 0, 0, 0));
+
+        liveTranscriptionView = new TextView(getContext());
+        liveTranscriptionView.setTextSize(15);
+        liveTranscriptionView.setSingleLine(true);
+        liveTranscriptionView.setEllipsize(TextUtils.TruncateAt.END);
+        liveTranscriptionView.setTextColor(0xffffffff);
+        liveTranscriptionView.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
+        liveTranscriptionView.setPadding(AndroidUtilities.dp(120), 0, AndroidUtilities.dp(56), 0);
+        liveTranscriptionView.setVisibility(View.GONE);
+        recordPanel.addView(liveTranscriptionView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.CENTER_VERTICAL));
+        LiveVoiceTranscriber.getInstance().setListener(liveTranscriptionListener);
 
         recordTimeContainer = new LinearLayout(getContext());
         recordTimeContainer.setOrientation(LinearLayout.HORIZONTAL);

@@ -2,6 +2,8 @@ package org.telegram.utils.recorder.audio;
 
 import android.media.AudioFormat;
 import android.media.AudioRecord;
+
+import com.exteragram.messenger.speech.LiveVoiceTranscriber;
 import android.media.MediaRecorder;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -158,6 +160,7 @@ final class AudioCapture {
                     + ", sessionId=" + audioRecord.getAudioSessionId());
             lastProgressMs = SystemClock.elapsedRealtime();
             callback.onStarted();
+            LiveVoiceTranscriber.getInstance().startSession();
             captureHandler.post(this::readOnce);
         } catch (Throwable error) {
             stopCapture(asException(error));
@@ -186,6 +189,7 @@ final class AudioCapture {
             }
             capturedSamples += sampleCount;
             queuedChunks.incrementAndGet();
+            LiveVoiceTranscriber.getInstance().onPcmChunk(chunk, bytesRead);
             encoderHandler.post(() -> encodeChunk(chunk));
             queued = true;
 
@@ -224,6 +228,7 @@ final class AudioCapture {
         long samples = capturedSamples;
         Exception captureFailure = failure;
         encoderHandler.post(() -> finishEncoding(samples, captureFailure));
+        LiveVoiceTranscriber.getInstance().captureStopped();
         captureThread.quitSafely();
     }
 

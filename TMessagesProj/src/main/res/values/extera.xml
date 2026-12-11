@@ -1461,10 +1461,21 @@
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
     <string name="LocalPremium">Локальный Premium</string>
-    <string name="AutoTranscribeVoice">Расшифровка своих голосовых</string>
-    <string name="AutoTranscribeVoiceInfo">Как только голосовое отправлено, текст появляется сам — без нажатия кнопки. Работает на устройстве (Vosk), поэтому нужен выбранный язык распознавания и скачанная модель: Настройки exteraGram → Язык распознавания. Если язык не выбран, ничего не происходит.</string>
     <string name="LocalPremiumInfo">Значок, стикеры и другие премиум-функции показываются только в этом приложении: сервер по-прежнему считает аккаунт обычным, поэтому часть функций (например, большие загрузки) может не работать. Включает анимированные премиум-эмодзи — на слабом устройстве из-за них интерфейс может подтормаживать.</string>
     <string name="DeviceName">Название устройства</string>
     <string name="DeviceNameHint">Например: senatorGram</string>
     <string name="DeviceNameInfo">Так этот клиент называется в списке «Устройства» в Telegram. Пусто — показывается настоящая модель телефона. Изменение применится после перезапуска приложения.</string>
+    <string name="AudioTranscription">Audio Transcription</string>
+    <string name="TranscribeWhileRecording">Transcribe while recording</string>
+    <string name="TranscribeWhileRecordingInfo">Lets you send text instead of a voice message. Speech is recognized on the device and never leaves your phone.</string>
+    <string name="AutoTranscribeVoice">Transcribe my voice messages</string>
+    <string name="AutoTranscribeVoiceInfo">As soon as a voice message is sent, its text appears by itself — no need to tap Transcribe. Runs on the device (Vosk), so a downloaded recognition language model is required: exteraGram Settings → Recognition Language.</string>
+    <string name="RecognitionAuto">Auto-detect</string>
+    <string name="RecognitionChoose">Choose</string>
+    <string name="RecognitionModelDownloaded">Downloaded</string>
+    <string name="AudioTranscriptionPrivacy">Full privacy: recognition runs on your device, the audio is not sent to any server.</string>
+    <string name="Dictation">Dictation</string>
+    <string name="DictationInfo">Voice message input and sending as text.</string>
+    <string name="SpeechPrivacy">Full privacy</string>
+    <string name="RecognitionDownload">Download</string>
 </resources>

@@ -1417,4 +1417,17 @@
     <string name="DeviceName">Название устройства</string>
     <string name="DeviceNameHint">Например: senatorGram</string>
     <string name="DeviceNameInfo">Так этот клиент называется в списке «Устройства» в Telegram. Пусто — показывается настоящая модель телефона. Изменение применится после перезапуска приложения.</string>
+    <string name="AudioTranscription">Расшифровка звука</string>
+    <string name="TranscribeWhileRecording">Расшифровка во время записи</string>
+    <string name="TranscribeWhileRecordingInfo">Позволяет отправлять текст вместо голосового сообщения. Речь распознаётся на телефоне и никуда не отправляется.</string>
+    <string name="AutoTranscribeVoice">Расшифровка своих голосовых</string>
+    <string name="AutoTranscribeVoiceInfo">Как только голосовое отправлено, текст появляется сам — кнопку «Расшифровать» жать не нужно. Работает на устройстве (Vosk), поэтому нужен выбранный язык распознавания и скачанная модель: Настройки exteraGram → Язык распознавания.</string>
+    <string name="RecognitionAuto">Автоопределение</string>
+    <string name="RecognitionChoose">Выбрать</string>
+    <string name="RecognitionModelDownloaded">Загружен</string>
+    <string name="AudioTranscriptionPrivacy">Полная конфиденциальность: распознавание идёт на самом телефоне, звук не уходит на серверы.</string>
+    <string name="Dictation">Диктовка</string>
+    <string name="DictationInfo">Голосовой ввод сообщения и отправка текстом.</string>
+    <string name="SpeechPrivacy">Полная конфиденциальность</string>
+    <string name="RecognitionDownload">Загрузить</string>
 </resources>
