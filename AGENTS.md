@@ -113,6 +113,16 @@ GIT_ASKPASS=/tmp/opencode/askpass.sh GIT_TERMINAL_PROMPT=0 git push origin main
   `ConnectionsManager`.
 - Расшифровка голосовых работает локально через Vosk (`com.alphacephei:vosk-android`).
   Важно: уровень логов — `LogLevel.WARNINGS` (не `WARNING`), см. историю падений CI.
+- Огонёк-стрик рядом с ником — `com/exteragram/messenger/streaks/StreakController.java`:
+  SharedPreferences `senator_streaks`, ключ `s<account>_<dialogId>`, значение
+  `count,day` (номер локального дня); +1 за день с исходящим сообщением, сброс
+  после пропуска, по умолчанию показывается 1. Настройка — `showFlameStreak`.
+  Вызов `onOutgoingMessage` — в `SendMessagesHelper.sendMessage(SendMessageParams)`.
+  Показ: `DialogCell` (суффикс через `ColoredImageSpan`, `recolorDrawable = false`,
+  ширина суффикса вычитается из `ellipsizeWidth` до обрезки ника),
+  `ChatAvatarContainer.setTitle(value, scam, fake, ...)` (полная перегрузка, не
+  простая — чтобы не цеплять WelcomeMessage), `ProfileActivity` (`nameTextView`).
+  Иконка — `res/drawable/senator_flame.xml`, цвет `#FF6B35`.
 
 ## Git
 
