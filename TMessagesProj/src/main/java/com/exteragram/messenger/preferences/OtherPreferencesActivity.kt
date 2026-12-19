@@ -103,6 +103,7 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         LOCAL_PREMIUM,
         AUTO_TRANSCRIBE,
         TRANSCRIPTION,
+        FLAME_STREAK,
         DEVICE_MODEL,
         EXPORT_SETTINGS,
         EXPORT_DATA,
@@ -180,6 +181,8 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         items.add(uCheck(OtherItem.AUTO_TRANSCRIBE, getString(R.string.AutoTranscribeVoice), autoTranscribeVoice, icon = R.drawable.msg_filled_reply_voice, linkAlias = "autoTranscribeVoice"))
         items.add(UItem.asShadow(getString(R.string.AutoTranscribeVoiceInfo)))
         items.add(uButton(OtherItem.TRANSCRIPTION, getString(R.string.AudioTranscription), icon = R.drawable.msg_filled_reply_voice, linkAlias = "audioTranscription"))
+        items.add(uCheck(OtherItem.FLAME_STREAK, getString(R.string.FlameStreak), showFlameStreak, icon = R.drawable.senator_flame, linkAlias = "flameStreak"))
+        items.add(UItem.asShadow(getString(R.string.FlameStreakInfo)))
         items.add(uButton(OtherItem.DEVICE_MODEL, getString(R.string.DeviceName), value = deviceNameValue, icon = R.drawable.menu_devices, linkAlias = "deviceName"))
         items.add(UItem.asShadow(getString(R.string.DeviceNameInfo)))
         items.add(UItem.asShadow(getString(R.string.AnalyticsInfo)))
@@ -223,6 +226,9 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
                 toggleBooleanSettingAndRefresh(item) { autoTranscribeVoice = it }
             }
             OtherItem.TRANSCRIPTION -> presentFragment(TranscriptionPreferencesActivity())
+            OtherItem.FLAME_STREAK -> {
+                toggleBooleanSettingAndRefresh(item) { showFlameStreak = it }
+            }
             OtherItem.DEVICE_MODEL -> showDeviceNameDialog()
             OtherItem.RESET_SETTINGS -> handleResetSettingsClick()
             OtherItem.DELETE_ACCOUNT -> handleDeleteAccountClick()

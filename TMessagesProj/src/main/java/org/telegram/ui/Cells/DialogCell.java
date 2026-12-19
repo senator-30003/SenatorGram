@@ -152,6 +152,7 @@ import java.util.Stack;
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.streaks.StreakController;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 
 import me.vkryl.android.animator.BoolAnimator;
@@ -2565,6 +2566,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (ellipsizeWidth < 0) {
                 ellipsizeWidth = 0;
             }
+            final boolean showFlame = StreakController.isEnabled() && currentDialogId != 0;
+            if (showFlame) {
+                ellipsizeWidth = Math.max(0, ellipsizeWidth - StreakController.getFlameSuffixWidth(Theme.dialogs_namePaint[paintIndex], currentAccount, currentDialogId, 13));
+            }
             if (nameString instanceof String) {
                 nameString = ((String) nameString).replace('\n', ' ');
             }
@@ -2586,6 +2591,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 if (s != null) {
                     nameStringFinal = s;
                 }
+            }
+            if (showFlame) {
+                nameStringFinal = new SpannableStringBuilder(nameStringFinal).append(StreakController.createFlameSuffix(currentAccount, currentDialogId, 13));
             }
             if (twoLinesForName) {
                 nameLayout = StaticLayoutEx.createStaticLayout(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, ellipsizeWidth, 2);

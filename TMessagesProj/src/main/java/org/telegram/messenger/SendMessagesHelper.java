@@ -4460,6 +4460,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         } else {
             return;
         }
+        if (sendMessageParams.peer != 0 && sendMessageParams.retryMessageObject == null) {
+            com.exteragram.messenger.streaks.StreakController.onOutgoingMessage(currentAccount, sendMessageParams.peer);
+        }
 
         LocaleUtils.replaceCustomEmojis(currentAccount, sendMessageParams.peer, sendMessageParams.entities);
 

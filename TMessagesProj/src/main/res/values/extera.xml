@@ -1478,4 +1478,6 @@
     <string name="DictationInfo">Voice message input and sending as text.</string>
     <string name="SpeechPrivacy">Full privacy</string>
     <string name="RecognitionDownload">Download</string>
+    <string name="FlameStreak">Flame streak</string>
+    <string name="FlameStreakInfo">Flame next to the name: +1 for every day with an outgoing message in the chat, resets after a missed day. Starts at 1, counted on the device only.</string>
 </resources>

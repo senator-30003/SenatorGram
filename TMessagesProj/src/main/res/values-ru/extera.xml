@@ -1430,4 +1430,6 @@
     <string name="DictationInfo">Голосовой ввод сообщения и отправка текстом.</string>
     <string name="SpeechPrivacy">Полная конфиденциальность</string>
     <string name="RecognitionDownload">Загрузить</string>
+    <string name="FlameStreak">Огонёк дней подряд</string>
+    <string name="FlameStreakInfo">Огонёк рядом с ником: +1 за каждый день с исходящим сообщением в чат, пропустил день — серия сбрасывается. Начинается с 1, считается только на устройстве.</string>
 </resources>

@@ -410,6 +410,8 @@ var localPremium by BooleanPref(false)
 var autoTranscribeVoice by BooleanPref(true)
 // распознавать голосовое прямо во время записи (на устройстве, через Vosk)
 var liveTranscribeVoice by BooleanPref(true)
+// огонёк-стрик рядом с ником: +1 за каждый день с исходящим сообщением в чат
+var showFlameStreak by BooleanPref(true)
 // senatorGram: своё название устройства в списке сессий Telegram
 var customDeviceModel by StringPref("")
 var enableAdBlock by BooleanPref(true)

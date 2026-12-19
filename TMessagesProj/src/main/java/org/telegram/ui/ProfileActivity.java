@@ -134,6 +134,7 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.streaks.StreakController;
 import com.exteragram.messenger.player.PlayerLauncher;
 import com.exteragram.messenger.config.BottomNavigationBar;
 import com.exteragram.messenger.debug.DebugConfig;
@@ -12340,8 +12341,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 avatarImage.setAnimateFromImageReceiver(fromAvatarImage.getImageReceiver());
             }
             {
-                if (!nameTextView.getText().equals(newString)) {
-                    nameTextView.setText(newString);
+                CharSequence profileNameString = newString;
+                if (StreakController.isEnabled() && getDialogId() != 0) {
+                    profileNameString = new SpannableStringBuilder(newString).append(StreakController.createFlameSuffix(currentAccount, getDialogId(), 15));
+                }
+                if (!nameTextView.getText().equals(profileNameString)) {
+                    nameTextView.setText(profileNameString);
                 }
                 if (simpleActionBar != null) {
                     simpleActionBar.setTitle(newString);

@@ -24,6 +24,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -73,6 +74,7 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
 import com.exteragram.messenger.api.dto.BadgeDTO;
+import com.exteragram.messenger.streaks.StreakController;
 import com.exteragram.messenger.utils.ui.ChatHeaderUiHelper;
 
 public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.Target, NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
@@ -1014,6 +1016,12 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     public void setTitle(CharSequence value, boolean scam, boolean fake, boolean verified, boolean premium, BadgeDTO badge, TLRPC.EmojiStatus emojiStatus, boolean animated) {
         if (value != null) {
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
+            if (StreakController.isEnabled() && parentFragment != null) {
+                long streakDialogId = parentFragment.getDialogId();
+                if (streakDialogId != 0) {
+                    value = new SpannableStringBuilder(value).append(StreakController.createFlameSuffix(currentAccount, streakDialogId, 15));
+                }
+            }
         }
         titleTextView.setText(value);
 
