@@ -344,7 +344,7 @@ public class LiveVoiceTranscriber {
         long startedAt = SystemClock.elapsedRealtime();
         Model loaded;
         try {
-            LibVosk.setLogLevel(LogLevel.WARNING);
+            LibVosk.setLogLevel(LogLevel.WARNINGS);
             loaded = new Model(directory.getAbsolutePath());
         } catch (Throwable error) {
             FileLog.e("LiveVoiceTranscriber: не удалось загрузить модель " + language, error);
