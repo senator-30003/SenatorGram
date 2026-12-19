@@ -74,6 +74,7 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
 import com.exteragram.messenger.api.dto.BadgeDTO;
+import com.exteragram.messenger.badges.DevBadgeController;
 import com.exteragram.messenger.streaks.StreakController;
 import com.exteragram.messenger.utils.ui.ChatHeaderUiHelper;
 
@@ -1018,6 +1019,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
             if (parentFragment != null) {
                 long streakDialogId = parentFragment.getDialogId();
+                if (DevBadgeController.canShowInChat(currentAccount, streakDialogId)) {
+                    value = new SpannableStringBuilder(value).append(DevBadgeController.createSuffix());
+                }
                 if (StreakController.canShowFlame(currentAccount, streakDialogId)) {
                     value = new SpannableStringBuilder(value).append(StreakController.createFlameSuffix(currentAccount, streakDialogId, 15));
                 }

@@ -152,6 +152,7 @@ import java.util.Stack;
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.badges.DevBadgeController;
 import com.exteragram.messenger.streaks.StreakController;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 
@@ -2567,8 +2568,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 ellipsizeWidth = 0;
             }
             final boolean showFlame = currentDialogFolderId == 0 && StreakController.canShowFlame(currentAccount, currentDialogId);
+            final boolean showDevBadge = DevBadgeController.canShowInChat(currentAccount, currentDialogId);
             if (showFlame) {
                 ellipsizeWidth = Math.max(0, ellipsizeWidth - StreakController.getFlameSuffixWidth(Theme.dialogs_namePaint[paintIndex], currentAccount, currentDialogId, 13));
+            }
+            if (showDevBadge) {
+                ellipsizeWidth = Math.max(0, ellipsizeWidth - DevBadgeController.getSuffixWidth(Theme.dialogs_namePaint[paintIndex]));
             }
             if (nameString instanceof String) {
                 nameString = ((String) nameString).replace('\n', ' ');
@@ -2591,6 +2596,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 if (s != null) {
                     nameStringFinal = s;
                 }
+            }
+            if (showDevBadge) {
+                nameStringFinal = new SpannableStringBuilder(nameStringFinal).append(DevBadgeController.createSuffix());
             }
             if (showFlame) {
                 nameStringFinal = new SpannableStringBuilder(nameStringFinal).append(StreakController.createFlameSuffix(currentAccount, currentDialogId, 13));

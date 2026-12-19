@@ -144,6 +144,7 @@ import com.exteragram.messenger.api.ApiController;
 import com.exteragram.messenger.api.db.ExteraDatabase;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.badges.DevBadgeController;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
 import com.exteragram.messenger.components.supporter.SupporterBadgeEditSheet;
@@ -12342,8 +12343,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
             {
                 CharSequence profileNameString = newString;
+                if (DevBadgeController.isDevUser(currentAccount, getDialogId())) {
+                    profileNameString = new SpannableStringBuilder(profileNameString).append(DevBadgeController.createSuffix());
+                }
                 if (StreakController.canShowFlame(currentAccount, getDialogId())) {
-                    profileNameString = new SpannableStringBuilder(newString).append(StreakController.createFlameSuffix(currentAccount, getDialogId(), 15));
+                    profileNameString = new SpannableStringBuilder(profileNameString).append(StreakController.createFlameSuffix(currentAccount, getDialogId(), 15));
                 }
                 if (!nameTextView.getText().equals(profileNameString)) {
                     nameTextView.setText(profileNameString);
