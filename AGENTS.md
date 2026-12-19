@@ -126,6 +126,12 @@ GIT_ASKPASS=/tmp/opencode/askpass.sh GIT_TERMINAL_PROMPT=0 git push origin main
   Не показывается: архив (`currentDialogFolderId != 0` в `DialogCell`), «Избранное»
   (свой `clientUserId`) и вещательные каналы — это отсекает
   `StreakController.canShowFlame(account, dialogId)`.
+- Бейдж `DEV` (оранжевая плашка `#FF6B35` рядом с ником) —
+  `com/exteragram/messenger/badges/DevBadgeController.java` (`ReplacementSpan`).
+  Показывается только пользователю с username `senator_30003`
+  (`UserObject.hasPublicUsername`) в `DialogCell`, `ChatAvatarContainer.setTitle`
+  и `ProfileActivity`; в «Избранном» (свой dialogId) скрыт через `canShowInChat`.
+  Бейдж идёт перед огоньком; ширина суффикса вычитается из `ellipsizeWidth`.
 
 ## Git
 
