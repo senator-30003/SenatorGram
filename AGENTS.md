@@ -123,6 +123,9 @@ GIT_ASKPASS=/tmp/opencode/askpass.sh GIT_TERMINAL_PROMPT=0 git push origin main
   `ChatAvatarContainer.setTitle(value, scam, fake, ...)` (полная перегрузка, не
   простая — чтобы не цеплять WelcomeMessage), `ProfileActivity` (`nameTextView`).
   Иконка — `res/drawable/senator_flame.xml`, цвет `#FF6B35`.
+  Не показывается: архив (`currentDialogFolderId != 0` в `DialogCell`), «Избранное»
+  (свой `clientUserId`) и вещательные каналы — это отсекает
+  `StreakController.canShowFlame(account, dialogId)`.
 
 ## Git
 
