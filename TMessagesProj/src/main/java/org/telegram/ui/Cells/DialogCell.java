@@ -2566,7 +2566,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (ellipsizeWidth < 0) {
                 ellipsizeWidth = 0;
             }
-            final boolean showFlame = StreakController.isEnabled() && currentDialogId != 0;
+            final boolean showFlame = currentDialogFolderId == 0 && StreakController.canShowFlame(currentAccount, currentDialogId);
             if (showFlame) {
                 ellipsizeWidth = Math.max(0, ellipsizeWidth - StreakController.getFlameSuffixWidth(Theme.dialogs_namePaint[paintIndex], currentAccount, currentDialogId, 13));
             }

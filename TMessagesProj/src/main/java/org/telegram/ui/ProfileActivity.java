@@ -12342,7 +12342,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
             {
                 CharSequence profileNameString = newString;
-                if (StreakController.isEnabled() && getDialogId() != 0) {
+                if (StreakController.canShowFlame(currentAccount, getDialogId())) {
                     profileNameString = new SpannableStringBuilder(newString).append(StreakController.createFlameSuffix(currentAccount, getDialogId(), 15));
                 }
                 if (!nameTextView.getText().equals(profileNameString)) {

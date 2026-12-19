@@ -14,7 +14,11 @@ import com.exteragram.messenger.ExteraConfig;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.ChatObject;
+import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ColoredImageSpan;
 
 import java.util.TimeZone;
@@ -45,6 +49,27 @@ public final class StreakController {
 
     private static String key(int account, long dialogId) {
         return "s" + account + "_" + dialogId;
+    }
+
+    /**
+     * Где огонёк показывать нельзя: «Избранное» (свой аккаунт) и каналы
+     * (вещательные, не супергруппы). Архив отсекается отдельно в DialogCell.
+     */
+    public static boolean canShowFlame(int account, long dialogId) {
+        if (!isEnabled() || dialogId == 0) {
+            return false;
+        }
+        UserConfig userConfig = UserConfig.getInstance(account);
+        if (userConfig != null && dialogId == userConfig.getClientUserId()) {
+            return false;
+        }
+        if (dialogId < 0) {
+            TLRPC.Chat chat = MessagesController.getInstance(account).getChat(-dialogId);
+            if (chat != null && ChatObject.isChannel(chat) && !ChatObject.isMegagroup(chat)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Номер дня по локальному времени: полночь — граница суток. */
@@ -80,7 +105,7 @@ public final class StreakController {
 
     /** Вызвать при отправке исходящего сообщения в чат. */
     public static void onOutgoingMessage(int account, long dialogId) {
-        if (!isEnabled() || dialogId == 0) {
+        if (!canShowFlame(account, dialogId)) {
             return;
         }
         long today = today();

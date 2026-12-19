@@ -1016,9 +1016,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     public void setTitle(CharSequence value, boolean scam, boolean fake, boolean verified, boolean premium, BadgeDTO badge, TLRPC.EmojiStatus emojiStatus, boolean animated) {
         if (value != null) {
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
-            if (StreakController.isEnabled() && parentFragment != null) {
+            if (parentFragment != null) {
                 long streakDialogId = parentFragment.getDialogId();
-                if (streakDialogId != 0) {
+                if (StreakController.canShowFlame(currentAccount, streakDialogId)) {
                     value = new SpannableStringBuilder(value).append(StreakController.createFlameSuffix(currentAccount, streakDialogId, 15));
                 }
             }
