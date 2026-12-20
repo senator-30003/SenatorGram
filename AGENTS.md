@@ -106,9 +106,17 @@ GIT_ASKPASS=/tmp/opencode/askpass.sh GIT_TERMINAL_PROMPT=0 git push origin main
 - В AVD (`animated-vector`) анимируются: `pathData`, `fillAlpha`, `strokeAlpha`,
   `strokeWidth`, `trimPath*` у path; `rotation`, `scaleX/Y`, `translateX/Y`,
   `pivotX/Y` у group. Альфу у group анимировать нельзя — только у path.
-- Иконка сплэша — `res/drawable/senator_splash.xml`, подключается в
+- Иконка сплэша — стандартная `res/drawable/etg_splash.xml`, подключается в
   `values-v31/styles.xml`, `values-night/styles.xml`, `values-night-v31/styles.xml`
   через `android:windowSplashScreenAnimatedIcon`. Длительность — `@integer/splash_screen_duration`.
+  Своя `senator_splash.xml` убрана, анимация запуска как в exteraGram.
+- Настройки разделены: «Настройки exteraGram» (`MainPreferencesActivity`, строка
+  `Preferences`, пункт в `SettingsActivity` с id `-1`) и отдельный пункт
+  «Настройки senatorGram» (`SenatorPreferencesActivity`, строка `SenatorPreferences`,
+  id `-2`). Собственные функции форка (локальный Premium, расшифровка звука/авто- и
+  live-расшифровка, огонёк, название устройства) — в `SenatorPreferencesActivity`;
+  `OtherPreferencesActivity` снова содержит только exteraGram-разделы (Google,
+  экспорт, сброс, удаление аккаунта, донаты).
 - Имя устройства в сессиях — настройка `customDeviceModel`, применяется в
   `ConnectionsManager`.
 - Расшифровка голосовых работает локально через Vosk (`com.alphacephei:vosk-android`).
