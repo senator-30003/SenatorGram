@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram Postavke</string>
+    <string name="Preferences">exteraGram Postavke</string>
     <!-- Main Menu -->
     <string name="Links">Linkovi</string>
     <string name="Crowdin">Prevedi</string>

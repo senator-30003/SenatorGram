@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">העדפות של senatorGram</string>
+    <string name="Preferences">העדפות של exteraGram</string>
     <!-- Main Menu -->
     <string name="Links">קישורים</string>
     <string name="Crowdin">תרגום</string>

@@ -26,6 +26,7 @@ import com.exteragram.messenger.preferences.BasePreferencesActivity;
 import com.exteragram.messenger.preferences.GeneralPreferencesActivity;
 import com.exteragram.messenger.preferences.MainPreferencesActivity;
 import com.exteragram.messenger.preferences.OtherPreferencesActivity;
+import com.exteragram.messenger.preferences.SenatorPreferencesActivity;
 import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActivity;
 import com.exteragram.messenger.preferences.appearance.AppNavigationPreferencesActivity;
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity;
@@ -66,6 +67,7 @@ public class SettingsRegistry {
             Map.entry(ChatsPreferencesActivity.class, R.drawable.msg_discussion),
             Map.entry(PluginsInfoActivity.class, R.drawable.msg_plugins),
             Map.entry(OtherPreferencesActivity.class, R.drawable.msg_fave),
+            Map.entry(SenatorPreferencesActivity.class, R.drawable.senator_flame),
             Map.entry(AiPreferencesActivity.class, R.drawable.msg_bot),
             Map.entry(AppNavigationPreferencesActivity.class, R.drawable.msg_list),
             Map.entry(PillStackPreferencesActivity.class, R.drawable.outline_header_search),

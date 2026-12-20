@@ -13,7 +13,8 @@
 
 <resources>
     <string name="exteraAppName" translatable="false">senatorGram</string>
-    <string name="Preferences">senatorGram Preferences</string>
+    <string name="Preferences">exteraGram Preferences</string>
+    <string name="SenatorPreferences">senatorGram Settings</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>
@@ -1469,7 +1470,7 @@
     <string name="TranscribeWhileRecording">Transcribe while recording</string>
     <string name="TranscribeWhileRecordingInfo">Lets you send text instead of a voice message. Speech is recognized on the device and never leaves your phone.</string>
     <string name="AutoTranscribeVoice">Transcribe my voice messages</string>
-    <string name="AutoTranscribeVoiceInfo">As soon as a voice message is sent, its text appears by itself — no need to tap Transcribe. Runs on the device (Vosk), so a downloaded recognition language model is required: exteraGram Settings → Recognition Language.</string>
+    <string name="AutoTranscribeVoiceInfo">As soon as a voice message is sent, its text appears by itself — no need to tap Transcribe. Runs on the device (Vosk), so a downloaded recognition language model is required: senatorGram Settings → Audio Transcription → Recognition Language.</string>
     <string name="RecognitionAuto">Auto-detect</string>
     <string name="RecognitionChoose">Choose</string>
     <string name="RecognitionModelDownloaded">Downloaded</string>

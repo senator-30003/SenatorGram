@@ -100,11 +100,6 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
     enum class OtherItem {
         CRASHLYTICS,
         ANALYTICS,
-        LOCAL_PREMIUM,
-        AUTO_TRANSCRIBE,
-        TRANSCRIPTION,
-        FLAME_STREAK,
-        DEVICE_MODEL,
         EXPORT_SETTINGS,
         EXPORT_DATA,
         RESET_SETTINGS,
@@ -176,15 +171,6 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
         items.add(UItem.asHeader("Google"))
         items.add(uCheck(OtherItem.CRASHLYTICS, "Crashlytics", useGoogleCrashlytics, icon = R.drawable.msg_report, linkAlias = "crashlytics"))
         items.add(uCheck(OtherItem.ANALYTICS, "Analytics", useGoogleAnalytics, icon = R.drawable.msg_data, linkAlias = "analytics"))
-        items.add(uCheck(OtherItem.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, icon = R.drawable.settings_premium, linkAlias = "localPremium"))
-        items.add(UItem.asShadow(getString(R.string.LocalPremiumInfo)))
-        items.add(uCheck(OtherItem.AUTO_TRANSCRIBE, getString(R.string.AutoTranscribeVoice), autoTranscribeVoice, icon = R.drawable.msg_filled_reply_voice, linkAlias = "autoTranscribeVoice"))
-        items.add(UItem.asShadow(getString(R.string.AutoTranscribeVoiceInfo)))
-        items.add(uButton(OtherItem.TRANSCRIPTION, getString(R.string.AudioTranscription), icon = R.drawable.msg_filled_reply_voice, linkAlias = "audioTranscription"))
-        items.add(uCheck(OtherItem.FLAME_STREAK, getString(R.string.FlameStreak), showFlameStreak, icon = R.drawable.senator_flame, linkAlias = "flameStreak"))
-        items.add(UItem.asShadow(getString(R.string.FlameStreakInfo)))
-        items.add(uButton(OtherItem.DEVICE_MODEL, getString(R.string.DeviceName), value = deviceNameValue, icon = R.drawable.menu_devices, linkAlias = "deviceName"))
-        items.add(UItem.asShadow(getString(R.string.DeviceNameInfo)))
         items.add(UItem.asShadow(getString(R.string.AnalyticsInfo)))
 
         items.add(uButton(OtherItem.EXPORT_DATA, getString(R.string.ExportData), R.drawable.msg_archive, linkAlias = "exportData"))
@@ -219,81 +205,12 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
                 toggleBooleanSettingAndRefresh(item) { useGoogleAnalytics = it }
                 handleAnalyticsClick()
             }
-            OtherItem.LOCAL_PREMIUM -> {
-                toggleBooleanSettingAndRefresh(item) { localPremium = it }
-            }
-            OtherItem.AUTO_TRANSCRIBE -> {
-                toggleBooleanSettingAndRefresh(item) { autoTranscribeVoice = it }
-            }
-            OtherItem.TRANSCRIPTION -> presentFragment(TranscriptionPreferencesActivity())
-            OtherItem.FLAME_STREAK -> {
-                toggleBooleanSettingAndRefresh(item) { showFlameStreak = it }
-            }
-            OtherItem.DEVICE_MODEL -> showDeviceNameDialog()
             OtherItem.RESET_SETTINGS -> handleResetSettingsClick()
             OtherItem.DELETE_ACCOUNT -> handleDeleteAccountClick()
             OtherItem.EXPORT_SETTINGS -> PreferencesUtils.getInstance().exportSettings(this)
             OtherItem.EXPORT_DATA -> ExportActivity.open(this)
             else -> {}
         }
-    }
-
-    private val deviceNameValue: String
-        get() = customDeviceModel.ifEmpty { Build.MANUFACTURER + " " + Build.MODEL }
-
-    private fun showDeviceNameDialog() {
-        val ctx = context ?: return
-        val editText = EditTextBoldCursor(ctx).apply {
-            lineYFix = true
-            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f)
-            setText(customDeviceModel)
-            setTextColor(Theme.getColor(Theme.key_dialogTextBlack, resourceProvider))
-            setHintColor(Theme.getColor(Theme.key_groupcreate_hintText, resourceProvider))
-            setHintText(getString(R.string.DeviceNameHint))
-            isFocusable = true
-            isSingleLine = true
-            inputType = InputType.TYPE_CLASS_TEXT
-            background = null
-            setLineColors(
-                Theme.getColor(Theme.key_windowBackgroundWhiteInputField, resourceProvider),
-                Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourceProvider),
-                Theme.getColor(Theme.key_text_RedRegular, resourceProvider)
-            )
-            setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourceProvider))
-            setPadding(0, AndroidUtilities.dp(6f), 0, AndroidUtilities.dp(6f))
-        }
-
-        val container = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(editText, LayoutHelper.createLinear(
-                LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT,
-                24f, 0f, 24f, 10f
-            ))
-        }
-
-        val builder = AlertDialog.Builder(ctx, resourceProvider).apply {
-            setTitle(getString(R.string.DeviceName))
-            makeCustomMaxHeight()
-            setView(container)
-            setWidth(AndroidUtilities.dp(292f))
-            setPositiveButton(getString(R.string.Done)) { dialogInterface, _ ->
-                customDeviceModel = editText.text?.toString()?.trim() ?: ""
-                listView.adapter.update(true)
-                dialogInterface.dismiss()
-            }
-            setNegativeButton(getString(R.string.Cancel)) { dialogInterface, _ -> dialogInterface.dismiss() }
-        }
-
-        val dialog = builder.create().apply {
-            setOnDismissListener { AndroidUtilities.hideKeyboard(editText) }
-            setOnShowListener {
-                editText.requestFocus()
-                editText.setSelection(editText.length())
-                AndroidUtilities.showKeyboard(editText)
-            }
-            setDismissDialogByButtons(false)
-        }
-        showDialog(dialog)
     }
 
     private fun addDonateSection(

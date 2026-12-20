@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram tənzimləmələri</string>
+    <string name="Preferences">exteraGram tənzimləmələri</string>
     <!-- Main Menu -->
     <string name="Links">Bağlantılar</string>
     <string name="Crowdin">Tərcümə</string>

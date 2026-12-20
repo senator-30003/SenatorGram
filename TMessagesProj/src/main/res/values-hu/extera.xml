@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram beállítások</string>
+    <string name="Preferences">exteraGram beállítások</string>
     <!-- Main Menu -->
     <string name="Links">Linkek</string>
     <string name="Crowdin">Fordítás</string>

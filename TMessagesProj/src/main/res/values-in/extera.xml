@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Pengaturan senatorGram</string>
+    <string name="Preferences">Pengaturan exteraGram</string>
     <!-- Main Menu -->
     <string name="Links">Tautan</string>
     <string name="Website">Situs web</string>

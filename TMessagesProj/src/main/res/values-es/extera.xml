@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Preferencias de senatorGram</string>
+    <string name="Preferences">Preferencias de exteraGram</string>
     <!-- Main Menu -->
     <string name="Links">Enlaces</string>
     <string name="Crowdin">Traducir</string>

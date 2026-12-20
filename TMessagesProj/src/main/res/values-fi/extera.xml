@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram Asetukset</string>
+    <string name="Preferences">exteraGram Asetukset</string>
     <!-- Main Menu -->
     <string name="Links">senatorGram-asetukset</string>
     <string name="Crowdin">Käännä</string>

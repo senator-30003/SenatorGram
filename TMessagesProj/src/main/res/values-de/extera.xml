@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram Einstellungen</string>
+    <string name="Preferences">exteraGram Einstellungen</string>
     <!-- Main Menu -->
     <string name="Crowdin">Übersetzen</string>
     <string name="Website">Webseite</string>

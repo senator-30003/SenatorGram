@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">senatorGram parametrlari</string>
+    <string name="Preferences">exteraGram parametrlari</string>
     <!-- Main Menu -->
     <string name="Links">Havolalar</string>
     <string name="Categories">Turkum</string>
