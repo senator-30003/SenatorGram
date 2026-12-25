@@ -1120,7 +1120,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         twoLinesForName = false;
         if (isTopic && !hasTags()) {
             buildLayout();
-            if (nameIsEllipsized) {
+            boolean hasSuffix = (currentDialogFolderId == 0 && StreakController.canShowFlame(currentAccount, currentDialogId))
+                    || DevBadgeController.canShowInChat(currentAccount, currentDialogId);
+            if (nameIsEllipsized && !hasSuffix) {
                 twoLinesForName = true;
                 buildLayout();
             }
@@ -2569,6 +2571,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             final boolean showFlame = currentDialogFolderId == 0 && StreakController.canShowFlame(currentAccount, currentDialogId);
             final boolean showDevBadge = DevBadgeController.canShowInChat(currentAccount, currentDialogId);
+            final boolean hasSuffix = showFlame || showDevBadge;
             if (showFlame) {
                 ellipsizeWidth = Math.max(0, ellipsizeWidth - StreakController.getFlameSuffixWidth(Theme.dialogs_namePaint[paintIndex], currentAccount, currentDialogId, 13));
             }
@@ -2581,13 +2584,21 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             CharSequence nameStringFinal = nameString;
             if (nameLayoutEllipsizeByGradient) {
                 nameLayoutFits = nameStringFinal.length() == TextUtils.ellipsize(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, TextUtils.TruncateAt.END).length();
-                ellipsizeWidth += dp(48);
                 channelShouldUseLineWidth = nameLayoutFits;
+                if (hasSuffix) {
+                    // The name is ellipsized before the suffix, so the suffix must stay inside
+                    // the available width instead of being pushed into the gradient/fade area.
+                    nameLayoutFits = true;
+                } else {
+                    ellipsizeWidth += dp(48);
+                }
             } else if (isForChannelSubscriberCell) {
                 channelShouldUseLineWidth = nameStringFinal.length() == TextUtils.ellipsize(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, TextUtils.TruncateAt.END).length();
             }
             nameIsEllipsized = Theme.dialogs_namePaint[paintIndex].measureText(nameStringFinal.toString()) > ellipsizeWidth;
-            if (!twoLinesForName) {
+            if (!twoLinesForName || hasSuffix) {
+                // With a suffix the name is kept on one line so the suffix never wraps onto
+                // the message preview line.
                 nameStringFinal = TextUtils.ellipsize(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, TextUtils.TruncateAt.END);
             }
             nameStringFinal = Emoji.replaceEmoji(nameStringFinal, Theme.dialogs_namePaint[paintIndex].getFontMetricsInt(), false);
@@ -2603,12 +2614,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (showFlame) {
                 nameStringFinal = new SpannableStringBuilder(nameStringFinal).append(StreakController.createFlameSuffix(currentAccount, currentDialogId, 13));
             }
-            if (twoLinesForName) {
+            if (twoLinesForName && !hasSuffix) {
                 nameLayout = StaticLayoutEx.createStaticLayout(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false, TextUtils.TruncateAt.END, ellipsizeWidth, 2);
             } else {
                 nameLayout = new StaticLayout(nameStringFinal, Theme.dialogs_namePaint[paintIndex], Math.max(ellipsizeWidth, nameWidth), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             }
-            nameLayoutTranslateX = nameLayoutEllipsizeByGradient && nameLayout.isRtlCharAt(0) ? -dp(36) : 0;
+            nameLayoutTranslateX = nameLayoutEllipsizeByGradient && !hasSuffix && nameLayout.isRtlCharAt(0) ? -dp(36) : 0;
             nameLayoutEllipsizeLeft = nameLayout.isRtlCharAt(0);
         } catch (Exception e) {
             FileLog.e(e);
